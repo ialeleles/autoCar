@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -15,7 +16,7 @@ export default function Login() {
     <div className="login-container">
       <div className="login-card">
 
-        <h1>AutoRent</h1>
+        <h1>AutoCar</h1>
 
         <p className="login-subtitle">
           Sistema de Gestão de Aluguel de Automóveis
@@ -28,9 +29,7 @@ export default function Login() {
             type="email"
             placeholder="Digite seu email"
             value={email}
-            onChange={(event) =>
-              setEmail(event.target.value)
-            }
+            onChange={(event) => setEmail(event.target.value)}
             required
           />
 
@@ -39,21 +38,17 @@ export default function Login() {
             type="password"
             placeholder="Digite sua senha"
             value={senha}
-            onChange={(event) =>
-              setSenha(event.target.value)
-            }
+            onChange={(event) => setSenha(event.target.value)}
             required
           />
 
-          <button type="submit">
-            Entrar
-          </button>
+          <button type="submit">Entrar</button>
 
         </form>
 
         <p className="register-link">
           Ainda não possui uma conta?
-          <a href="/cadastro"> Cadastre-se</a>
+          <Link to="/cadastro"> Cadastre-se</Link>
         </p>
 
       </div>
