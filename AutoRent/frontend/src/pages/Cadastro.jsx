@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import VinculosEmpregaticios from "../components/vinculosEmpregaticios";
 
 export default function Cadastro() {
   const [nome, setNome] = useState("");
@@ -16,6 +16,13 @@ export default function Cadastro() {
   const [tipoAgente, setTipoAgente] = useState("empresa");
   const [cnpj, setCnpj] = useState("");
 
+  const [vinculos, setVinculos] = useState([
+    {
+      empregador: "",
+      rendimento: ""
+    }
+  ]);
+
   function handleCadastro(event) {
     event.preventDefault();
 
@@ -24,13 +31,25 @@ export default function Cadastro() {
       email,
       senha,
       perfil,
+
       ...(perfil === "cliente"
-        ? { cpf, rg, endereco, profissao }
-        : { tipoAgente, cnpj, endereco })
+        ? {
+            cpf,
+            rg,
+            endereco,
+            profissao,
+            vinculos
+          }
+        : {
+            tipoAgente,
+            cnpj,
+            endereco
+          })
     };
 
-    console.log(dados);
-    alert("Cadastro recebido!");
+    console.log("Dados do cadastro:", dados);
+
+    alert("Cadastro recebido com sucesso!");
   }
 
   return (
@@ -46,13 +65,16 @@ export default function Cadastro() {
         <form onSubmit={handleCadastro}>
 
           <label>Nome completo / Organização</label>
+
           <input
+            type="text"
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             required
           />
 
           <label>Email</label>
+
           <input
             type="email"
             value={email}
@@ -61,6 +83,7 @@ export default function Cadastro() {
           />
 
           <label>Senha</label>
+
           <input
             type="password"
             value={senha}
@@ -70,6 +93,7 @@ export default function Cadastro() {
           />
 
           <label>Tipo de usuário</label>
+
           <select
             value={perfil}
             onChange={(e) => setPerfil(e.target.value)}
@@ -83,6 +107,7 @@ export default function Cadastro() {
               <h3>Dados do cliente</h3>
 
               <label>CPF</label>
+
               <input
                 value={cpf}
                 onChange={(e) => setCpf(e.target.value)}
@@ -90,6 +115,7 @@ export default function Cadastro() {
               />
 
               <label>RG</label>
+
               <input
                 value={rg}
                 onChange={(e) => setRg(e.target.value)}
@@ -97,6 +123,7 @@ export default function Cadastro() {
               />
 
               <label>Endereço</label>
+
               <input
                 value={endereco}
                 onChange={(e) => setEndereco(e.target.value)}
@@ -104,10 +131,16 @@ export default function Cadastro() {
               />
 
               <label>Profissão</label>
+
               <input
                 value={profissao}
                 onChange={(e) => setProfissao(e.target.value)}
                 required
+              />
+
+              <VinculosEmpregaticios
+                vinculos={vinculos}
+                setVinculos={setVinculos}
               />
             </>
           ) : (
@@ -115,6 +148,7 @@ export default function Cadastro() {
               <h3>Dados do agente</h3>
 
               <label>Tipo de agente</label>
+
               <select
                 value={tipoAgente}
                 onChange={(e) => setTipoAgente(e.target.value)}
@@ -124,6 +158,7 @@ export default function Cadastro() {
               </select>
 
               <label>CNPJ</label>
+
               <input
                 value={cnpj}
                 onChange={(e) => setCnpj(e.target.value)}
@@ -131,6 +166,7 @@ export default function Cadastro() {
               />
 
               <label>Endereço da organização</label>
+
               <input
                 value={endereco}
                 onChange={(e) => setEndereco(e.target.value)}
