@@ -9,6 +9,69 @@ Sistema web de gerenciamento de solicitações de aluguel de automóveis, com pe
 - Autenticação: JWT + bcrypt
 - Documentação: diagramas Mermaid em `docs/uml`
 
+## Estrutura MVC
+
+```
+AutoRent/
+│
+├── src/
+│   ├── config/
+│   │   └── database.js
+│   │
+│   ├── models/
+│   │   ├── Usuario.js
+│   │   ├── Cliente.js
+│   │   ├── Agente.js
+│   │   ├── Automovel.js
+│   │   ├── Pedido.js
+│   │   └── ContratoCredito.js
+│   │
+│   ├── controllers/
+│   │   ├── AuthController.js
+│   │   ├── ClienteController.js
+│   │   ├── AgenteController.js
+│   │   ├── AutomovelController.js
+│   │   ├── PedidoController.js
+│   │   └── ContratoController.js
+│   │
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── permissoes.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── clienteRoutes.js
+│   │   ├── agenteRoutes.js
+│   │   ├── automovelRoutes.js
+│   │   ├── pedidoRoutes.js
+│   │   └── contratoRoutes.js
+│   │
+│   ├── views/
+│   │   ├── layouts/
+│   │   ├── auth/
+│   │   ├── cliente/
+│   │   ├── agente/
+│   │   ├── automoveis/
+│   │   ├── pedidos/
+│   │   └── contratos/
+│   │
+│   └── app.js
+│
+├── public/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   └── images/
+│
+├── docs/
+│   └── uml/
+│
+├── .env
+├── .gitignore
+├── package.json
+└── README.md
+```
+
 ## Requisitos
 - Node.js 20+ e npm
 - MongoDB local ou MongoDB Atlas
